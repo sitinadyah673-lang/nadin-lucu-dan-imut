@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eksplorasi Rasa Tradisional</title>
+    <style>
+        /* CSS - Estetika Biru Pastel */
+        :root {
+            --bg-color: #ebf4f6;
+            --card-bg: #ffffff;
+            --primary-blue: #a2d2ff;
+            --dark-blue: #5e81ac;
+            --accent-color: #bde0fe;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            color: #4a4a4a;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            border: 2px solid var(--accent-color);
+        }
+
+        .sticker {
+            font-size: 50px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            height: 50px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        #btn-iya {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        #btn-iya:hover {
+            background-color: #89c2fa;
+            transform: scale(1.1);
+        }
+
+        #btn-tidak {
+            background-color: #ffafcc; /* Pink pastel lembut untuk kontras */
+            color: white;
+            position: absolute;
+        }
+
+        /* Pesan Sukses */
+        #message-box {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: var(--accent-color);
+            border-radius: 10px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-card">
+        <span class="sticker">🍲</span>
+        <h1>Apakah kamu setuju kalau makanan tradisional Indonesia adalah yang terbaik di dunia?</h1>
+        
+        <div class="btn-container">
+            <button id="btn-iya" onclick="tampilkanPesan()">Iya!</button>
+            <button id="btn-tidak" onmouseover="hindariTombol()" onclick="hindariTombol()">Tidak</button>
+        </div>
+
+        <div id="message-box">
+            <span class="sticker">🍱✨</span>
+            <p><strong>Pilihan yang tepat!</strong> <br> Rendang, Sate, dan Gado-gado bangga padamu. Mari terus lestarikan kuliner nusantara! 🇮🇩</p>
+        </div>
+    </div>
+
+    <script>
+        const btnTidak = document.getElementById('btn-tidak');
+        const messageBox = document.getElementById('message-box');
+        const heading = document.querySelector('h1');
+        const btnIya = document.getElementById('btn-iya');
+
+        function hindariTombol() {
+            // Menghitung area aman di dalam window agar tombol tidak keluar layar
+            const padding = 50;
+            const x = Math.random() * (window.innerWidth - btnTidak.offsetWidth - padding);
+            const y = Math.random() * (window.innerHeight - btnTidak.offsetHeight - padding);
+            
+            btnTidak.style.left = x + 'px';
+            btnTidak.style.top = y + 'px';
+            btnTidak.style.position = 'fixed'; // Pindah ke posisi fixed agar bisa bebas di layar
+        }
+
+        function tampilkanPesan() {
+            // Sembunyikan tombol-tombol
+            btnIya.style.display = 'none';
+            btnTidak.style.display = 'none';
+            heading.style.display = 'none';
+
+            // Tampilkan pesan positif
+            messageBox.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
